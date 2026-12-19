@@ -2,8 +2,14 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090807"><title>Shadowdark — Torche</title><link rel="manifest" href="/manifest.json"><link rel="stylesheet" href="/style.css"></head>
 <body><main class="shell">
 <header><div class="sigil">✦</div><div><div class="eyebrow">OUTIL DE TABLE · SHADOWDARK</div><h1>LA TORCHE</h1></div><div class="edition">60 MIN</div></header>
-<section id="game" class="panel">
-<div class="roomline"><span id="roleLabel">ÉCRAN JOUEUR</span><span>SHADOWDARK</span></div>
+<section id="home" class="panel">
+<p class="intro">Une flamme. Une heure. Et les ténèbres qui attendent.</p>
+<div class="choice" id="gmAccess">
+<div class="join"><label id="accessTitle">ACCÈS MAÎTRE DU JEU</label><p class="hint" id="accessHint">Entre ton mot de passe MJ pour gérer la torche.</p><div class="joinrow"><input id="passwordInput" type="password" autocomplete="current-password" placeholder="Mot de passe MJ"><button id="gmLogin" class="primary">Entrer</button></div></div>
+</div>
+<p id="homeMsg" class="message"></p></section>
+<section id="game" class="panel hidden">
+<div class="roomline"><span id="roleLabel">ÉCRAN JOUEUR</span><span>PARTIE <b id="roomCode">------</b></span></div>
 <div class="torch-stage"><div class="glow" id="glow"></div><svg class="torch" viewBox="0 0 220 390" role="img" aria-label="Torche gravée qui se consume progressivement">
 <defs>
  <linearGradient id="wood" x1="0" x2="1"><stop stop-color="#171614"/><stop offset=".22" stop-color="#777064"/><stop offset=".48" stop-color="#292723"/><stop offset=".78" stop-color="#625b50"/><stop offset="1" stop-color="#11100f"/></linearGradient>
@@ -38,9 +44,7 @@
 </path>
 <g clip-path="url(#flameClip)" stroke="#282722" stroke-width="2" opacity=".8"><path d="M82 130 l42 -94 M91 143 l45 -99 M106 149 l42 -91 M121 151 l35 -75 M76 112 l42 -79"/></g></g></g>
 <path d="M105 145 q-8 8 -2 14 M116 148 q8 6 4 13" stroke="#ddd2bc" stroke-width="2" fill="none"/>
-</svg></div>
-<div class="time" id="time">60:00</div><div class="status" id="status">EN PAUSE</div><div class="burntrack" id="burntrack"><div id="burnbar"></div></div>
-<div id="loginPanel" class="controls hidden"><p class="intro">Accès réservé au maître du jeu.</p><div class="adjust"><label for="password">MOT DE PASSE MJ</label><input id="password" type="password" autocomplete="current-password" placeholder="8 caractères minimum"></div><button id="login" class="primary" style="width:100%;margin-top:12px">Se connecter</button><button id="setup" class="secondary" style="width:100%;margin-top:8px">Configurer le mot de passe MJ</button><p class="hint">À la première utilisation, configure ton mot de passe. Garde-le privé.</p></div>
-<div id="gmControls" class="controls hidden"><div class="buttons"><button id="start" class="primary">Démarrer</button><button id="pause" class="secondary">Pause</button><button id="relight" class="secondary">Nouvelle torche</button><button id="extinguish" class="danger">Éteindre</button></div><div class="adjust"><label for="minutes">AJUSTER LE TEMPS (MINUTES)</label><div class="joinrow"><input id="minutes" type="number" min="0" max="180" value="60"><button id="adjust" class="secondary">Appliquer</button></div></div><button id="playerView" class="link">Revenir à l'écran joueur</button></div>
-<p class="footnote" id="footnote">L'écran se met à jour automatiquement.</p><p id="gameMsg" class="message"></p></section>
+</svg></div><div class="time" id="time">60:00</div><div class="status" id="status">EN ATTENTE</div><div class="burntrack"><div id="burnbar"></div></div>
+<div id="gmControls" class="controls hidden"><div class="buttons"><button id="start" class="primary">Démarrer</button><button id="pause" class="secondary">Pause</button><button id="relight" class="secondary">Nouvelle torche</button><button id="extinguish" class="danger">Éteindre</button></div><div class="adjust"><label for="minutes">AJUSTER LE TEMPS (MINUTES)</label><div class="joinrow"><input id="minutes" type="number" min="0" max="180" value="60"><button id="adjust" class="secondary">Appliquer</button></div></div><div class="adjust invite"><label>INVITER LES JOUEURS</label><button id="copyInvite" class="secondary">Copier le lien d’invitation</button><p class="hint">Envoie ce lien : les joueurs rejoindront directement la partie, sans saisir de code.</p></div></div>
+<p class="footnote" id="footnote">L'écran se met à jour automatiquement.</p><button id="leave" class="link">Quitter l'écran</button><p id="gameMsg" class="message"></p></section>
 <footer>GARDE LA FLAMME VIVANTE</footer></main><script src="/app.js"></script></body></html>

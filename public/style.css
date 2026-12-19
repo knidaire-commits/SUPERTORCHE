@@ -49,3 +49,4 @@ body.player-mode .glow{width:min(60vw,280px);height:min(65vh,340px)}
 body.player-mode #time,body.player-mode #status,body.player-mode .burntrack,body.player-mode .roomline,body.player-mode #footnote,body.player-mode #leave,body.player-mode #gameMsg{display:none!important}
 
 .invite{margin-top:16px}.invite button{width:100%;margin-top:8px}.hint{font-size:12px;color:#a99f8c;line-height:1.45;margin:8px 0 0}
+#passwordInput{min-width:0;flex:1}

@@ -1,15 +1,19 @@
 SHADOWDARK — TIMER DE TORCHE (CLOUDFLARE)
 
-Version avec une seule partie permanente et une seule adresse à partager.
-Les joueurs ouvrent l'adresse principale. Le MJ clique sur « Mode MJ » et se connecte.
-Au premier accès, il configure un mot de passe MJ (8 caractères minimum).
+Cette version est adaptée à Cloudflare Workers et Durable Objects.
+Elle utilise une salle unique permanente :
+- écran MJ : ouvrir l'adresse principale, configurer un mot de passe MJ lors du premier accès, puis se connecter ;
+- écran joueur : lien permanent terminé par ?player=1 ;
+- état de la torche conservé dans le stockage du Durable Object, même après redémarrage du Worker.
 
-HEBERGEMENT
-Déploiement Cloudflare Workers avec Durable Objects SQLite.
-Les données de la torche sont conservées dans le stockage Durable Object.
+DÉPLOIEMENT
+Le dépôt doit contenir à sa racine : package.json, wrangler.jsonc, src/ et public/.
+Dans Cloudflare Workers & Pages, le projet doit être relié au dépôt GitHub contenant ces fichiers.
+Commande de déploiement : npx wrangler deploy
+Commande de build : laisser vide.
+Le fichier wrangler.jsonc crée la liaison Durable Object TORCH_ROOM et son stockage SQLite.
 
 IMPORTANT
-- Ne partage pas le mot de passe MJ.
-- L'adresse publique du site est le lien unique des joueurs.
-- La première personne à configurer le mot de passe devient administrateur : fais cette configuration dès le premier accès.
-- Les limites gratuites Cloudflare s'appliquent.
+Ne pas déployer cette version en gardant les anciens fichiers Node.js à la racine.
+Le premier accès à l'adresse principale permet de créer le mot de passe MJ (6 caractères minimum).
+Les joueurs utilisent uniquement le lien ?player=1. Ne leur communique pas l'adresse principale réservée au MJ.
