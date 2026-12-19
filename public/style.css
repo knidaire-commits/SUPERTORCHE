@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=IM+Fell+English:ital@0;1&display=swap');
+:root{color-scheme:dark;--bg:#090909;--panel:#151513;--line:#615b50;--bone:#d8d0bf;--muted:#9a9386;--ink:#090908}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 35%,#292822 0,#11110f 48%,#050505 100%);color:var(--bone);font-family:'IM Fell English',Georgia,serif}
+.shell{width:min(100%,560px);margin:auto;padding:22px 18px 16px;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:4px 2px 17px}
+.sigil{font-size:27px;color:#c9c0ad;border:1px solid #777064;width:48px;height:48px;display:grid;place-items:center;transform:rotate(45deg);text-shadow:0 0 8px #fff3}
+.eyebrow,.edition,.roomline,.join label,.adjust label,.status,footer{font-family:Cinzel,serif;letter-spacing:2px;font-size:10px;color:var(--muted)}
+h1{font:800 25px Cinzel,serif;letter-spacing:4px;margin:2px 0;color:#e4ddce;text-shadow:2px 2px #000}
+.edition{margin-left:auto;border:1px solid #777064;padding:8px;color:#d4cbb9}
+.panel{margin:auto 0;padding:24px 18px;background:linear-gradient(145deg,rgba(31,31,28,.97),rgba(10,10,9,.98));border:1px solid #625b50;box-shadow:0 12px 50px #000b;position:relative}
+.panel:before{content:"";position:absolute;inset:5px;border:1px solid #b9b09b22;pointer-events:none}
+.intro{text-align:center;font-style:italic;color:#c8c0b1;font-size:19px;margin:4px 0 28px}
+.choice{display:grid;gap:28px}.primary,.secondary,.danger{border:1px solid #b8ad98;padding:13px 15px;background:#373630;color:#eee7d9;font:600 13px Cinzel,serif;letter-spacing:1px;cursor:pointer;text-shadow:1px 1px #000}
+.primary{background:linear-gradient(#555247,#292923);box-shadow:inset 0 0 14px #ddd3b322}.primary small{display:block;font:italic 13px 'IM Fell English';letter-spacing:0;color:#c9c0af;margin-top:5px}
+.secondary{background:#211f1b;border-color:#827968}.danger{background:#321c19;border-color:#916b5d}
+.join label,.adjust label{display:block;margin-bottom:9px}.joinrow{display:flex;gap:8px}
+input{min-width:0;width:100%;background:#090908;border:1px solid #625b50;color:#eee7d9;padding:12px;font:16px Cinzel,serif;letter-spacing:3px;text-align:center}
+.message{min-height:18px;color:#d1c5ad;text-align:center;font-size:14px}.hidden{display:none!important}
+.roomline{display:flex;justify-content:space-between}.roomline b{color:#e1d7c4;font-size:14px}
+.torch-stage{height:320px;display:grid;place-items:center;position:relative;margin:8px auto 0}
+.torch{height:310px;max-width:100%;z-index:1;filter:drop-shadow(0 7px 10px #000);overflow:visible}
+.glow{position:absolute;width:190px;height:220px;background:radial-gradient(ellipse,#d8c49a22 0,transparent 70%);filter:blur(14px);transition:opacity 1s}
+#flameGroup{transition:transform 1s ease}
+/* Le vacillement est animé nativement dans le SVG pour une meilleure compatibilité mobile. */
+#outerFlame,#innerFlame{transition:fill 1.2s ease;}
+.glow{animation:glow-natural 1.15s ease-in-out infinite alternate;will-change:opacity,filter,transform;}
+@keyframes glow-natural{
+  0%{filter:blur(12px);transform:scale(.88);opacity:.55}
+  50%{filter:blur(19px);transform:scale(1.12);opacity:1}
+  100%{filter:blur(14px);transform:scale(.96);opacity:.68}
+}
+.time{text-align:center;font:700 46px Cinzel,serif;letter-spacing:3px;color:#e4ddce;text-shadow:0 0 18px #b8a98b44}
+.status{text-align:center;margin:8px 0 16px}.burntrack{height:5px;background:#302e28;border:1px solid #716858;margin:0 5px 22px}.burntrack div{height:100%;width:100%;background:linear-gradient(90deg,#777064,#e0d4bd);transition:width 1s linear}
+.controls{border-top:1px solid #625b50;padding-top:18px}.buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px}.adjust{margin-top:20px}
+.footnote{text-align:center;color:#918a7d;font-style:italic;font-size:14px}.link{display:block;margin:10px auto 0;background:none;border:0;color:#aaa18f;text-decoration:underline;font:13px Georgia;cursor:pointer}
+footer{text-align:center;padding:18px 0 4px;color:#777064}
+/* Écran joueur : aucune donnée de temps, aucun contrôle, seulement la torche. */
+body.player-mode .shell{justify-content:center;padding:0;max-width:none}
+body.player-mode header,body.player-mode footer,body.player-mode .roomline,body.player-mode .time,body.player-mode .status,body.player-mode .burntrack,body.player-mode .footnote,body.player-mode #leave,body.player-mode #gameMsg{display:none!important}
+body.player-mode #game{width:100%;min-height:100vh;margin:0;padding:0;border:0;background:transparent;box-shadow:none;display:flex;align-items:center;justify-content:center}
+body.player-mode #game:before{display:none}
+body.player-mode .torch-stage{height:100vh;width:100%;margin:0}
+body.player-mode .torch{height:min(78vh,560px);width:auto}
+body.player-mode .glow{width:min(60vw,280px);height:min(65vh,340px)}
+@media(max-width:360px){h1{font-size:20px}.panel{padding:18px 13px}.torch-stage{height:280px}.torch{height:270px}}
+
+/* Sécurité supplémentaire : l'écran joueur ne montre jamais le chronomètre. */
+body.player-mode #time,body.player-mode #status,body.player-mode .burntrack,body.player-mode .roomline,body.player-mode #footnote,body.player-mode #leave,body.player-mode #gameMsg{display:none!important}
+
+.invite{margin-top:16px}.invite button{width:100%;margin-top:8px}.hint{font-size:12px;color:#a99f8c;line-height:1.45;margin:8px 0 0}

@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "shadowdark-torche",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-19",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "durable_objects": { "bindings": [{ "name": "TORCH_ROOM", "class_name": "TorchRoom" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["TorchRoom"] }]
+}

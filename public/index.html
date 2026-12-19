@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090807"><title>Shadowdark — Torche</title><link rel="manifest" href="/manifest.json"><link rel="stylesheet" href="/style.css"></head>
+<body><main class="shell">
+<header><div class="sigil">✦</div><div><div class="eyebrow">OUTIL DE TABLE · SHADOWDARK</div><h1>LA TORCHE</h1></div><div class="edition">60 MIN</div></header>
+<section id="game" class="panel">
+<div class="roomline"><span id="roleLabel">ÉCRAN JOUEUR</span><span>SHADOWDARK</span></div>
+<div class="torch-stage"><div class="glow" id="glow"></div><svg class="torch" viewBox="0 0 220 390" role="img" aria-label="Torche gravée qui se consume progressivement">
+<defs>
+ <linearGradient id="wood" x1="0" x2="1"><stop stop-color="#171614"/><stop offset=".22" stop-color="#777064"/><stop offset=".48" stop-color="#292723"/><stop offset=".78" stop-color="#625b50"/><stop offset="1" stop-color="#11100f"/></linearGradient>
+ <linearGradient id="iron" x1="0" x2="1"><stop stop-color="#171716"/><stop offset=".5" stop-color="#b5aa92"/><stop offset="1" stop-color="#242321"/></linearGradient>
+ <linearGradient id="flameBody" x1="0" y1="1" x2="0.25" y2="0"><stop id="bodyStop0" offset="0" stop-color="#fffdf2"/><stop id="bodyStop1" offset=".55" stop-color="#fff0c4"/><stop id="bodyStop2" offset="1" stop-color="#e5a34c"/></linearGradient>
+ <radialGradient id="fire"><stop id="fireStop0" stop-color="#fff8e6"/><stop id="fireStop1" offset=".28" stop-color="#ffe7a5"/><stop id="fireStop2" offset=".68" stop-color="#e5a34c"/><stop offset="1" stop-color="#292723" stop-opacity=".1"/></radialGradient>
+ <clipPath id="flameClip"><path d="M109 145 C74 115 91 69 113 20 C113 60 162 77 147 122 C139 146 122 159 109 145Z"/></clipPath>
+</defs>
+<!-- poignée gravée -->
+<path d="M91 139 L129 139 L151 365 Q111 382 69 365Z" fill="url(#wood)" stroke="#0b0b0a" stroke-width="8"/>
+<path d="M88 166 Q111 177 135 164 M83 202 Q111 216 140 199 M79 244 Q111 257 145 241 M75 287 Q111 300 149 284 M72 330 Q111 344 151 327" fill="none" stroke="#11110f" stroke-width="5"/>
+<path d="M94 155 L105 365 M119 154 L132 367 M82 188 l12 8 m-8 39 13 9 m-17 39 13 9 m-16 39 13 9 M133 184 l-9 10 m14 35 -11 9 m15 31 -12 9 m17 30 -13 9" stroke="#d0c5ad" stroke-opacity=".48" stroke-width="1.5" fill="none"/>
+<path d="M104 228 q-13 9 -2 17 q11 6 16 -5 q4 -10 -14 -12 M111 308 q-12 8 -2 14" fill="none" stroke="#0c0c0b" stroke-width="3"/>
+<!-- liens métalliques -->
+<path d="M68 153 Q110 170 152 151 L155 164 Q111 184 66 166Z M70 344 Q111 360 150 341 L153 354 Q111 375 68 358Z" fill="url(#iron)" stroke="#0b0b0a" stroke-width="4"/>
+<path d="M76 157 l5 5 m12 0 5 5 m12 -2 5 4 m12 -5 5 2 m12 -8 5 1 M76 349 l5 5 m14 1 4 4 m13 -2 5 3 m13 -6 5 2 m10 -9 5 1" stroke="#171614" stroke-width="2"/>
+<!-- tissu brûlant -->
+<path d="M82 153 Q68 130 82 110 Q97 121 110 107 Q128 124 146 105 Q159 133 139 158Z" fill="#292723" stroke="#080807" stroke-width="5"/>
+<path d="M83 139 l13 -12 7 12 12 -16 8 15 15 -13 6 17" fill="none" stroke="#c6bba4" stroke-width="2" stroke-opacity=".7"/>
+<!-- flamme animée -->
+<g id="flameGroup"><g id="flameFlicker">
+<!-- La flamme se déforme réellement : la pointe et les bords ondulent de façon irrégulière. -->
+<animateTransform attributeName="transform" type="rotate" values="-1.2 110 145;1.7 110 145;-.4 110 145;2.3 110 145;.2 110 145;-1.6 110 145" keyTimes="0;.17;.39;.61;.82;1" dur="2.65s" repeatCount="indefinite"/>
+<path id="outerFlame" d="M109 145 C74 115 91 69 113 20 C113 60 162 77 147 122 C139 146 122 159 109 145Z" fill="url(#flameBody)" stroke="#080807" stroke-width="6">
+ <animate attributeName="d" dur="2.65s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.18;.42;.67;.84;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M109 145 C74 115 91 69 113 20 C113 60 162 77 147 122 C139 146 122 159 109 145Z;M109 145 C82 119 82 75 119 12 C109 57 157 83 151 123 C143 148 121 158 109 145Z;M109 145 C67 116 99 67 108 27 C119 65 169 73 143 125 C135 147 119 158 109 145Z;M109 145 C78 119 96 77 121 17 C112 58 151 89 154 119 C155 143 124 160 109 145Z;M109 145 C72 111 88 71 115 23 C116 61 164 79 146 126 C136 150 120 157 109 145Z;M109 145 C74 115 91 69 113 20 C113 60 162 77 147 122 C139 146 122 159 109 145Z"/>
+</path>
+<path id="midFlame" d="M109 142 C87 113 107 83 117 61 C118 93 143 102 132 132 Q122 151 109 142Z" fill="url(#fire)" stroke="#292723" stroke-width="3">
+ <animate attributeName="d" dur="1.95s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.28;.62;1" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1" values="M109 142 C87 113 107 83 117 61 C118 93 143 102 132 132 Q122 151 109 142Z;M109 142 C91 115 101 87 121 55 C116 91 148 106 130 134 Q119 151 109 142Z;M109 142 C82 111 112 78 114 66 C126 96 138 104 135 131 Q123 151 109 142Z;M109 142 C87 113 107 83 117 61 C118 93 143 102 132 132 Q122 151 109 142Z"/>
+</path>
+<path id="innerFlame" d="M112 137 C103 117 118 99 122 87 C125 111 137 119 126 137Z" fill="#fff8e6" stroke="#39362f" stroke-width="2">
+ <animate attributeName="d" dur="1.35s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.7;1" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1" values="M112 137 C103 117 118 99 122 87 C125 111 137 119 126 137Z;M112 137 C105 119 115 101 125 82 C123 108 139 121 126 137Z;M112 137 C99 115 120 102 119 91 C130 113 134 120 126 137Z;M112 137 C103 117 118 99 122 87 C125 111 137 119 126 137Z"/>
+</path>
+<g clip-path="url(#flameClip)" stroke="#282722" stroke-width="2" opacity=".8"><path d="M82 130 l42 -94 M91 143 l45 -99 M106 149 l42 -91 M121 151 l35 -75 M76 112 l42 -79"/></g></g></g>
+<path d="M105 145 q-8 8 -2 14 M116 148 q8 6 4 13" stroke="#ddd2bc" stroke-width="2" fill="none"/>
+</svg></div>
+<div class="time" id="time">60:00</div><div class="status" id="status">EN PAUSE</div><div class="burntrack" id="burntrack"><div id="burnbar"></div></div>
+<div id="loginPanel" class="controls hidden"><p class="intro">Accès réservé au maître du jeu.</p><div class="adjust"><label for="password">MOT DE PASSE MJ</label><input id="password" type="password" autocomplete="current-password" placeholder="8 caractères minimum"></div><button id="login" class="primary" style="width:100%;margin-top:12px">Se connecter</button><button id="setup" class="secondary" style="width:100%;margin-top:8px">Configurer le mot de passe MJ</button><p class="hint">À la première utilisation, configure ton mot de passe. Garde-le privé.</p></div>
+<div id="gmControls" class="controls hidden"><div class="buttons"><button id="start" class="primary">Démarrer</button><button id="pause" class="secondary">Pause</button><button id="relight" class="secondary">Nouvelle torche</button><button id="extinguish" class="danger">Éteindre</button></div><div class="adjust"><label for="minutes">AJUSTER LE TEMPS (MINUTES)</label><div class="joinrow"><input id="minutes" type="number" min="0" max="180" value="60"><button id="adjust" class="secondary">Appliquer</button></div></div><button id="playerView" class="link">Revenir à l'écran joueur</button></div>
+<p class="footnote" id="footnote">L'écran se met à jour automatiquement.</p><p id="gameMsg" class="message"></p></section>
+<footer>GARDE LA FLAMME VIVANTE</footer></main><script src="/app.js"></script></body></html>

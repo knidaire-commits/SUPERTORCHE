@@ -1,0 +1,9 @@
+{
+  "name": "Shadowdark — La Torche",
+  "short_name": "La Torche",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090807",
+  "theme_color": "#090807",
+  "lang": "fr"
+}
